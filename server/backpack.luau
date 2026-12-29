@@ -1,4 +1,4 @@
--- Drop things on a backpack, or while looking at it, to store them. E puts it on, holding E looks inside. What is inside stays the same thing: ammo, attachments and all.
+-- what is inside stays the same thing: ammo, attachments and all
 local ITEM, REACH = "Gear_PowerCable", 110
 local MODEL = "/Game/Environments/Props/ThirdParty/SurvivalProps/Models/Dufflebag_mdl.Dufflebag_mdl"
 local putting = {} -- what players are moving from their pockets into a bag
@@ -84,7 +84,7 @@ local function PutOn(b, player)
     end)
 end
 
--- In front of a player, the next ones beside it.
+-- the next ones go beside it
 local function Ahead(player, i)
     i = i or 0
     local a = player:GetAngles()
@@ -238,7 +238,7 @@ Every(1, function()
                 if not b.item:IsValid() then
                     Spill(b)
                 end
-            end -- it did not fit, or its wearer has gone
+            end -- it didn't fit, or its wearer has gone
         end
     end
     bags = Keep(bags, function(b)
