@@ -98,16 +98,28 @@ local function Spawn(at)
     end
 end
 
+local function Kind(name)
+    if name == "LargePlank" or string.find(name, "^Ammo") then
+        return 3
+    end
+    return if string.find(name, "^Med_") or string.find(name, "^Gear_") then 2 else 1
+end
+
 local function Open(b, player)
     Tidy(b)
-    local stuff, slots, pockets =
-        table.clone(b.stuff), Setting("BackpackSlots", 12) // 1, Keep(player:GetItems(), function(n)
-            return n ~= ITEM
-        end)
+    local stuff, slots = { {}, {}, {} }, Setting("BackpackSlots", 12) // 1
+    for _, s in b.stuff do
+        table.insert(stuff[Kind(s.name)], s)
+    end
+    local pockets = Keep(player:GetItems(), function(n)
+        return n ~= ITEM
+    end)
     player:ShowGrid(
         {
-            { title = `Backpack {#stuff}/{slots}`, items = stuff, slots = slots },
-            { title = "Inventory", items = pockets },
+            { title = "Weapons", items = stuff[1], slots = 8 },
+            { title = "Gear", items = stuff[2], slots = 4 },
+            { title = "Ammo", items = stuff[3], slots = 8 },
+            { title = "Inventory", items = pockets, slots = 8 },
         },
         function(group, index)
             if not group then
@@ -120,9 +132,9 @@ local function Open(b, player)
                 player:CloseGrid()
                 return
             end -- gone, or too far by now
-            if group == 1 then
-                local s = stuff[index]
-                local at = table.find(b.stuff, s)
+            if group < 4 then
+                local s = stuff[group][index]
+                local at = s and table.find(b.stuff, s)
                 if at and s:IsValid() then
                     table.remove(b.stuff, at)
                     s:GiveTo(player)
@@ -130,6 +142,8 @@ local function Open(b, player)
             elseif #b.stuff < slots then
                 putting[player.id] = { bag = b, name = pockets[index], till = GetTime() + 2 }
                 player:DropItem(pockets[index])
+            else
+                player:Print("Your backpack is full")
             end
             After(0.3, function()
                 if player:IsAlive() and (b.wearer == player.id or not b.wearer) then
