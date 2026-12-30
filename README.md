@@ -18,6 +18,7 @@ To update, do the same with the newer zip. Your settings stay. To remove it, sel
 - Tap E on the bag to wear it, hold E to open it
 - While wearing it, open it from the item wheel or with `!backpack`
 - Drop an item on the bag to put it inside
+- With the bag open, hold the mouse on an item to take it out or put it in
 
 You can change how many bags a map has, how much they hold and how often zombies drop one in the mod's settings.
 
