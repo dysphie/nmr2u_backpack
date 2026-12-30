@@ -135,7 +135,9 @@ local function Open(b, player)
             if group < 4 then
                 local s = stuff[group][index]
                 local at = s and table.find(b.stuff, s)
-                if at and s:IsValid() then
+                if at and s:IsValid() and not s:Fits(player) then
+                    player:Print("No room for that")
+                elseif at and s:IsValid() then
                     table.remove(b.stuff, at)
                     s:GiveTo(player)
                 end
